@@ -21,7 +21,7 @@ Use the filters above the table to narrow the list:
 
 - **Channel:** Show only emails of one channel.
 - **Route:** Show only emails of one route of the selected channel.
-- **Status:** Show only emails with one status, such as **Saved** or **Blocked**.
+- **Status:** Show only emails with one status, such as **Quarantined** or **Blocked**.
 
 Click **Apply** to filter the table and **Clear** to show everything again. Only channels and routes with activity in the last 30 days are listed.
 
@@ -46,11 +46,12 @@ Each record shows one of the following statuses:
 | Status | Meaning |
 |---|---|
 | **Sent** | The email was delivered: an incoming email reached your inbox, or an email you sent or replied to reached its recipient. |
-| **Saved** | The email was not delivered to your inbox but has been securely stored for your review (paid plans). |
-| **Blocked** | The email was intercepted and deleted based on your configuration rules. No copy is kept. |
+| **Quarantined** | The sender didn't have permission on the route, and the route's [quarantine level](/tutorials/manage-route#quarantine-level) is **Save**, so the email was securely stored for your review instead of delivered (paid plans). |
+| **Saved** | The email was not delivered to your inbox but has been securely stored for your review. Emails quarantined before version 0.8.0, and copies of automatic replies kept for your records, show this status. |
+| **Blocked** | The email was intercepted and deleted based on your configuration rules, such as a route whose quarantine level is **Log**. No copy is kept. |
 | **Send Pending** | An email you wrote to a new `2_` address is waiting for you to create the contact. See [Send First, Add the Contact Later](/tutorials/quick-start#option-b-send-first-add-the-contact-later). |
-| **Releasing** | You asked us to send a **Saved** email to your inbox and it is on its way. |
-| **Release failed** | A **Saved** email could not be sent to your inbox. |
+| **Releasing** | You asked us to send a **Quarantined** or **Saved** email to your inbox and it is on its way. |
+| **Release failed** | A **Quarantined** or **Saved** email could not be sent to your inbox. |
 | **Bounced** | The recipient's mail server refused an email you sent. You also receive a notice by email. |
 | **Suppressed** | The email was not sent because the recipient address bounced before. No copy is kept. |
 | **Failed** | The email could not be delivered. |
@@ -61,7 +62,7 @@ The buttons in the **Actions** column depend on the status of the record:
 
 | Status | View | Send | Download | Delete |
 |---|---|---|---|---|
-| Saved | ✓ | ✓ | ✓ | ✓ |
+| Quarantined, Saved | ✓ | ✓ | ✓ | ✓ |
 | Sent, Send Pending | ✓ | – | ✓ | ✓ |
 | Releasing | – | – | ✓ | – |
 | Bounced, Release failed, Failed | – | – | ✓ | ✓ |
@@ -72,8 +73,8 @@ The buttons in the **Actions** column depend on the status of the record:
 ### View Email
 Click `View` to read the email in your browser. If the email is encrypted, you are first asked for your three encryption words. Before the email is shown, images and anything that could track you or run code are removed.
 
-### Send a Saved Email
-If you decide you want a **Saved** email after all, click `Send` to deliver it to your inbox. Its status changes to **Releasing** while it is on its way.
+### Send a Quarantined or Saved Email
+If you decide you want a **Quarantined** or **Saved** email after all, click `Send` to deliver it to your inbox. Its status changes to **Releasing** while it is on its way.
 
 ### Download Email
 Click `Download` to retrieve the message in .eml format, which is compatible with almost all local mail clients (such as Outlook, Apple Mail, or Thunderbird).
@@ -95,5 +96,9 @@ Click `Delete` to delete the stored email file permanently; no recovery is possi
 ## Storage Policy
 We store processed emails as a safeguard in case of system delivery issues.
 
-- **Free Plan:** Emails that do not meet your defined rules are **Blocked** to reduce operational costs.
-- **Paid Plans:** Emails that do not meet defined rules are **Saved**, allowing you to review them later.
+What happens to an email that does not meet a route's rules depends on the route's [quarantine level](/tutorials/manage-route#quarantine-level):
+
+- **Free Plan:** By default such emails are **Blocked** to reduce operational costs. You can set a route to **Reject** to leave no record at all.
+- **Paid Plans:** By default such emails are **Quarantined**, allowing you to review them later. You can set a route to **Log** or **Reject** instead.
+
+An email rejected by a route's quarantine level is deleted without a record, so it does not appear in the history.

@@ -46,6 +46,24 @@ The **Essential** tab contains the primary fields required to create a route:
 - **Recipient:** A dropdown menu to select the destination email address where messages received via this route will be delivered.
 - **Type:** A dropdown menu to select the route logic—either `Subscription` or `One Shot`.
 - **Expected Sender (Optional):** A friendly name (up to 20 characters) for the sender you expect to hear from first, such as `Netflix`. This field appears only for **Subscription** routes. When the first email arrives on a route with no permissions, the system automatically creates domain permissions for that sender and uses this value as their name. If you leave it empty, the sender's root domain (e.g., `example.com`) is used as the name instead. The field is disabled once the route has any permissions; in that case, set the Expected Sender through a [Route Listener](#adding-a-route-listener).
+- **Quarantine Level (Optional):** What happens to an email from a sender without permission on this route. See [Quarantine Level](#quarantine-level).
+
+#### Quarantine Level
+The quarantine level decides what happens to an email that fails the route's permission check: a sender whose permission is disabled, a sender with no permission on a **Subscription** route, or a sender already stamped on a **One Shot** route.
+
+| Level | What happens to the email |
+|---|---|
+| **Reject** | Deleted with no record. It does not appear in your history. |
+| **Log** | Deleted, and recorded in your history as **Blocked**. |
+| **Save** | Stored and recorded in your history as **Quarantined**, so you can view, download, or [send it to your inbox](/tutorials/manage-history#send-a-quarantined-or-saved-email). Paid plans only. |
+
+Each plan has a minimum level: **Log** on the Free plan and **Save** on paid plans.
+
+- **Plan default** (the default for new routes) always uses your current plan's minimum, so the route changes from **Log** to **Save** when you upgrade.
+- A level you pick yourself stays the same when your plan changes, as long as your plan allows it.
+- If you downgrade to the Free plan, a route set to **Save** is handled as **Log**. The next time you save that route, its level is changed to **Log**.
+
+Your route's level is used only if your plan allows it. Otherwise, your plan's minimum applies.
 
 ### Route Permissions
 ![Add Route Permissions](/img/tutorials/manage-route/add-route-permissions.png)
@@ -110,7 +128,7 @@ We recommend leaving permissions undefined when creating a new **Subscription** 
 You can update a route's configuration by clicking the `Update` button located in the `Actions` column of the `Route Table`.
 ![Update Route Essentials](/img/tutorials/manage-route/edit-route-essential.png)
 The `Edit Route` configuration window features the same two tabs—`Essential` and `Permissions`—for all route types.
-- **`Essential` Tab:** Allows you to update the route description, change the recipient email address, or modify the route status.
+- **`Essential` Tab:** Allows you to update the route description, change the recipient email address, modify the route status, or change its [quarantine level](#quarantine-level).
 - **`Permissions` Tab:** Displays all existing access rules for the route. You can refine these rules to suit your needs; for detailed instructions, please refer to the [Manage Permissions](/tutorials/manage-route#manage-permissions) section.
 
 If you are editing a `One Shot` route, an additional `Blocked` tab will appear. This allows you to manage the specific email addresses currently in the `stamped list`.
