@@ -29,8 +29,8 @@ This section provides a brief overview of the source of the message:
 ### Email Alerts
 Alerts are displayed only when "invisible" or potentially risky elements are detected:  
 - **Tracked:** The email contains tracking pixels designed to monitor when you open the message.
-- **Insecure Link:** The email contains URLs that do not use the secure `https` protocol.
-- **Insecure Domains:** When insecure links are detected, the system lists the specific domains associated with them for your review.
+- **Non-HTTPS Link:** The email contains links that do not use the secure `https` protocol. The linked site may still support HTTPS, but the link as written opens without it.
+- **Domains Linked Without HTTPS:** The domains of those links, listed for your review. A domain appears here because of how the email links to it, not because the domain itself is insecure.
 - **Public Email Service:** The sender's email address belongs to a public email service (such as Gmail, Yahoo, or Outlook). Be cautious if the sender claims to represent a business, since anyone can create an address with these providers.
 
 ### Action Shortcuts

@@ -138,6 +138,7 @@ You can link multiple email addresses to your Duotail account to use with variou
 
 - **Primary Email:** Labeled with a green `primary` tag. This is your main contact address for account notifications.
 - **Unverified Email:** Labled with a yellow `unverified` tag. This is an email address that has not yet been confirmed. Clicking the 'Verify Email' button will trigger a new confirmation email to be sent to that address.
+- **Bounced Email:** Labeled with a red `Bounced` tag. The mail server of this address reported that the mailbox doesn't exist or is disabled, so the address was set back to unconfirmed. See [Bounced Email](#bounced-email).
 
 ### Add Email
 Use the `Add Email` button to link a new email address to your account. Upon submission, the new email will appear in the Emails list with a yellow `unverified` tag.
@@ -146,6 +147,24 @@ The address must be a mailbox you own at another email provider. Duotail address
 
 ### Verify Email
 For any unverified address, click `Verify Email` button to trigger a confirmation email. You must verify an email before it can be used for channel routing.
+
+### Bounced Email
+When an email we forward to one of your addresses comes back because the mailbox doesn't exist or is disabled, that address is set back to unconfirmed and shows a red `Bounced` tag: *Bounced: confirm again to resume delivery.* The Dashboard also shows a banner: *Mail to &lt;email&gt; bounced. New email to it is blocked until you confirm the address again.*
+
+While an address is bounced:
+
+- New email for any channel or route that delivers to it is not delivered. It appears in your [History](/tutorials/manage-history) as **Blocked**, with no copy kept.
+- A **Quarantined** or **Saved** email for those channels and routes can't be sent: *Confirm &lt;email&gt; before releasing this message.*
+- The person who wrote to you isn't told, and your real address is never shared with them.
+
+Other bounces from your own mailbox, such as a full mailbox, an email that's too large, or a spam rejection, don't change the address. They're listed in History as **Bounced** only.
+
+To resume delivery, do one of the following:
+
+- **Confirm the address again.** Fix the mailbox with your email provider, then click `Verify Email` next to the address and follow the link in the confirmation email. New email is delivered again straight away, and the banner goes away.
+- **Change the destination.** Set the channel or route to deliver to another confirmed address.
+
+Emails blocked in the meantime can't be recovered.
 
 ### Change Primary Email
 You can update your primary email address by clicking the `Make Primary` button located next to any non-primary email address.

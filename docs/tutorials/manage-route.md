@@ -47,6 +47,7 @@ The **Essential** tab contains the primary fields required to create a route:
 - **Type:** A dropdown menu to select the route logic—either `Subscription` or `One Shot`.
 - **Expected Sender (Optional):** A friendly name (up to 20 characters) for the sender you expect to hear from first, such as `Netflix`. This field appears only for **Subscription** routes. When the first email arrives on a route with no permissions, the system automatically creates domain permissions for that sender and uses this value as their name. If you leave it empty, the sender's root domain (e.g., `example.com`) is used as the name instead. The field is disabled once the route has any permissions; in that case, set the Expected Sender through a [Route Listener](#adding-a-route-listener).
 - **Quarantine Level (Optional):** What happens to an email from a sender without permission on this route. See [Quarantine Level](#quarantine-level).
+- **Delivered Email Record (Optional):** What Duotail keeps after it delivers an email on this route to your inbox. See [Delivered Email Record](#delivered-email-record).
 
 #### Quarantine Level
 The quarantine level decides what happens to an email that fails the route's permission check: a sender whose permission is disabled, a sender with no permission on a **Subscription** route, or a sender already stamped on a **One Shot** route.
@@ -64,6 +65,24 @@ Each plan has a minimum level: **Log** on the Free plan and **Save** on paid pla
 - If you downgrade to the Free plan, a route set to **Save** is handled as **Log**. The next time you save that route, its level is changed to **Log**.
 
 Your route's level is used only if your plan allows it. Otherwise, your plan's minimum applies.
+
+#### Delivered Email Record
+The delivered email record decides what Duotail keeps after it delivers an email on this route to your inbox. It's available on every plan.
+
+| Level | What is kept |
+|---|---|
+| **Archive** | A copy of the email, and a **Sent** record in your history. You can view, download, or delete it. |
+| **Log only** | A **Sent (not saved)** record in your history, with no copy of the email. |
+| **No trace** | Nothing. The email doesn't appear in your history. |
+
+- **Default (Archive)** is the default for new routes and for routes created before version 0.8.0.
+- Each route has its own setting. The [channel's setting](/tutorials/manage-channel#delivered-email-record) covers only email sent to the channel address, never its routes.
+- It applies only to email delivered to your inbox. An email that isn't delivered (blocked, quarantined, or failed) keeps its record at every level, so you can see that it didn't arrive. Replies you send are always recorded.
+- A change applies to emails delivered after it. Existing records and copies are kept.
+
+:::warning No trace
+With **No trace**, Duotail keeps no record of a delivered email. If your inbox rejects an email (for example, it's full or no longer exists), the email is lost and Duotail can't tell you. Duotail also can't detect that your inbox no longer accepts mail, so it keeps delivering to it.
+:::
 
 ### Route Permissions
 ![Add Route Permissions](/img/tutorials/manage-route/add-route-permissions.png)
@@ -128,7 +147,7 @@ We recommend leaving permissions undefined when creating a new **Subscription** 
 You can update a route's configuration by clicking the `Update` button located in the `Actions` column of the `Route Table`.
 ![Update Route Essentials](/img/tutorials/manage-route/edit-route-essential.png)
 The `Edit Route` configuration window features the same two tabs—`Essential` and `Permissions`—for all route types.
-- **`Essential` Tab:** Allows you to update the route description, change the recipient email address, modify the route status, or change its [quarantine level](#quarantine-level).
+- **`Essential` Tab:** Allows you to update the route description, change the recipient email address, modify the route status, or change its [quarantine level](#quarantine-level) or [delivered email record](#delivered-email-record).
 - **`Permissions` Tab:** Displays all existing access rules for the route. You can refine these rules to suit your needs; for detailed instructions, please refer to the [Manage Permissions](/tutorials/manage-route#manage-permissions) section.
 
 If you are editing a `One Shot` route, an additional `Blocked` tab will appear. This allows you to manage the specific email addresses currently in the `stamped list`.

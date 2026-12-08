@@ -50,6 +50,18 @@ Each **Individual Channel** Page is divided into two sections: **[Channel Routin
 
 Clicking the `HOME` menu at the top bar will return you to your homepage and its **Inboxes** table.
 
+### Channel Settings
+Choose **Edit Channel Settings** on the channel page to change the channel name, the sender name, the channel email, and the delivered email record.
+
+#### Delivered Email Record
+What Duotail keeps after it delivers an email sent to the channel address to your inbox: **Archive** (a copy and a **Sent** record), **Log only** (a **Sent (not saved)** record with no copy), or **No trace** (nothing). **Default (Archive)** is the default.
+
+This setting covers only email sent to the channel address. Each route has [its own setting](/tutorials/manage-route#delivered-email-record), and a route with no setting is **Archive** whatever the channel's setting is.
+
+:::warning No trace
+With **No trace**, if your inbox rejects an email (for example, it's full or no longer exists), the email is lost and Duotail can't tell you.
+:::
+
 ## Related Topics
 
 You may also want to check out the following related topics
