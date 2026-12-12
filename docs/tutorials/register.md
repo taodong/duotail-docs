@@ -19,7 +19,7 @@ To start using our service, begin by registering for a free account. The usernam
     * **Format**: Alphanumeric only ($A-Z, 0-9$). Case-insensitive.
 - **File Encryption Words**: These three secret words are the "entropy" used to generate your `X25519` encryption key.
     * **Constraint**: Maximum 12 characters per word.
-    * **Format**: Case-sensitive. Supports letters, digits, and special characters (!@#$%^&*).
+    * **Format**: Case-sensitive. Supports letters, digits, punctuation and symbols in any language (for example `café`, `密码` or `€100`). Emoji, spaces and full-width characters are not allowed.
     :::important Crucial
     We do not store these words. If lost, any emails encrypted with them cannot be recovered.
     :::

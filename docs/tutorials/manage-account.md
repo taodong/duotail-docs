@@ -43,7 +43,7 @@ If you are new to zero-knowledge encryption, here is exactly what these fields d
     These are your private master keys.   
     *What it does:* Our system takes these three words and uses them as the "ingredient" to mathematically build a lock for your emails.   
     *Our Privacy Promise:* We never store these words. They exist only in your mind or your password manager.   
-    *Rules:* Each word must be 12 characters or fewer. You can use letters, numbers, and special characters (like !@#$). These are case-sensitive (e.g., "Apple" is different from "apple").
+    *Rules:* Each word must be 12 characters or fewer. You can use letters, numbers, punctuation and symbols in any language (like !@#$, é or 密). Emoji, spaces and full-width characters are not allowed. These are case-sensitive (e.g., "Apple" is different from "apple").
 
 :::important The "Future-Only" Rule
 When you update your encryption words, the following happens:
