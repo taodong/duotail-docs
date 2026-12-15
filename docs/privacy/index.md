@@ -31,7 +31,7 @@ We do not operate like a traditional, permanent email archive. Our gateway acts 
 We collect the minimum amount of data required to maintain a secure and trustworthy network:
 
 * **Tiered Verification:** While our Free plan remains anonymous, we require legal name verification for our paid tiers (Basic and Business). This is a critical security measure to prevent identity impersonation and ensure the integrity of the Duotail gateway.
-* **Metadata Stripping:** Our gateway automatically scrubs outgoing emails of originating IP addresses and device headers.
+* **Metadata Stripping:** Every email that passes through our gateway, whether it is a reply you send or a message forwarded to your inbox, keeps only the headers needed to deliver and display it: sender, recipients, subject, format and unsubscribe links. Everything else is removed, including the IP addresses and server trail recorded along the way and the name and version of the mail app used. Copied (Cc) addresses are either replaced with private ones or removed, so no real address is exposed.
 * **Service-Only Data:** If information is not strictly necessary for routing or securing your email, we do not store it.
 
 *For a full breakdown of the specific data points we collect for each plan, please see our [Personal Data Inventory](/privacy/personal-data-inventory).*
@@ -47,6 +47,19 @@ We believe your browsing behavior is your own business.
 * **Not For Sale:** Our revenue is generated through subscriptions, never through the monetization of user data.
 
 *For an exhaustive list of the cookies used across our domains, please see our [Cookie Disclosure](/privacy/cookie-disclosure).*
+
+---
+
+## 📱 Mobile Apps
+
+Our iOS and Android apps follow the same principle of data minimalism.
+
+* **No Tracking:** The apps contain no analytics, advertising or crash-reporting SDKs, never read hardware identifiers, and ask for no device permissions.
+* **Device Records:** When you sign in, the app sends a random install ID and basic device details (name, model, OS and app version). We also record when the device was last used, so we can keep you signed in and sign out a lost phone. These records are deleted with your account.
+* **Little Kept on Your Phone:** Only your sign-in token and install ID are stored, in the iOS Keychain or Keystore-encrypted Android storage. Your account data is held in memory only, and nothing is included in backups.
+* **Store Purchases:** Apple or Google handles your payment; Duotail never sees your card details.
+
+*For the full details, including session lifetimes and in-app purchases, please see our [Mobile App Privacy](/privacy/mobile-app-privacy) page.*
 
 ---
 
