@@ -18,7 +18,7 @@ We include the Email Summary for following key reasons:
 An **Email Summary** consists of three primary sections: **Sender Details**, **Email Alerts**, and **Action Shortcuts**.
 
 **Sample Email Summary**
-![Sample Email Summary](/img/concepts/email-summary/sample_summary.png)
+![Sample Email Summary](/img/concepts/email-summary/sample-summary.png)
 
 ### Sender Details
 This section provides a brief overview of the source of the message:
@@ -41,6 +41,8 @@ Action Shortcuts are one-click links that allow you to instantly update how the 
 - **Stop receiving email from domain:** Silently blocks all future emails from the sender’s (exact) domain.
 - **Stop receiving email from email:** Silently blocks all future emails from this specific email address.
 
+When the email was let through by one of the route's permissions, the permission a shortcut adds joins that permission's [group](/tutorials/manage-route#permission-groups), and the confirmation names it, for example *Email news@newsa.com is disabled for route 12_3 (permission group: A News)*. A sender that already has a permission keeps it in its group.
+
 #### Stop Receiving from a Domain on One Shot Routes
 A **One Shot** route lets each new sender through once, then blocks that exact address. Some senders use a different address for every email (for example `bounce-code1@news.example.com`, `bounce-code2@news.example.com`), so each one looks new and keeps getting through.
 
@@ -48,6 +50,11 @@ On emails that arrive through a One Shot route, the summary offers **Stop receiv
 
 ### Reply-All Warning
 When an email arriving at a channel's main address was also sent to other people, and some of them aren't contacts of that channel, the summary shows a red **Warning** row listing them. If you reply all, their replies to you are blocked until you add them as contacts. See [Reply All on Received Emails](/concepts/contact#reply-all-on-received-emails).
+
+### Control Token
+The last row of the summary reads `Control token:` followed by a string of letters and digits. It is encrypted and only Duotail can read it. Duotail uses it to handle your reply correctly, so that your reply joins the sender's conversation in their mail app instead of starting a new one. Neither the token nor the rest of the summary reaches the people you reply to.
+
+The token only works if your reply quotes the original email with its summary, which most mail apps do by default. A reply that doesn't quote it is still delivered, but it starts a new conversation for the sender. Replies to emails delivered without a summary, and to emails you sent to your inbox from the history page, also start a new conversation.
 
 ## The Sender in Your Inbox
 Every email Duotail delivers to you comes from your masked route or channel address, so your mail app can't show the real sender in the **From** field on its own. To help, the display name of the **From** field shows the original sender, for example:

@@ -19,9 +19,35 @@ Click `Change Name` button to update your display name. Since the sender name co
 ![Update Name](/img/tutorials/manage-account/update-name.png)
 
 ### Change Password
-Use `Change Password` button to update your account login password. You must provide both your current and new passwords to complete this change. Please note that submitting a password update will automatically log you out of your account on all devices.
+Use `Change Password` button to update your account login password. You must provide both your current and new passwords to complete this change. The new password must be different from the current one and follow the same rules as at [registration](/tutorials/register#register-process).
+
+After the change:
+
+- The Duotail apps on your phones can no longer renew their sign-in. An app that is in use may keep working for up to 30 minutes, then you need to sign in again with the new password. Your current web session carries on.
+- We send an email to your confirmed primary address to say that your password was changed. If you didn't make the change, use [Forgot password?](#forgot-your-password) straight away and contact `support@duotail.com`.
 
 ![Update Password](/img/tutorials/manage-account/update-password.png)
+
+### Forgot Your Password?
+If you can't sign in because you've forgotten your password, you can set a new one with a link we send by email.
+
+1. On the login page, click **Forgot password?** under the login button.
+2. Enter your **username** and an **email address on your account**, then click **Send Reset Link**. The email can be any confirmed address on your account, not only the primary one.
+3. The page shows: *If we find an account with that username and email, we'll send a password reset link to that email. The link expires in 15 minutes.* For your privacy, the page says the same thing whether or not the account exists.
+4. Open the link in the email. On the **Reset Password** page, enter your **New Password** and **Confirm Password**, then click **Reset Password**.
+5. You are taken back to the login page with the notice *Your password has been reset. Sign in with your new password.* Sign in with it.
+
+![Forgot Password](/img/tutorials/manage-account/forgot-password.png)
+
+Good to know:
+
+- **The link works once** and expires after 15 minutes. It also stops working if your password changes or the email address is no longer confirmed in the meantime. A dead link shows *This password reset link is invalid or has expired. Request a new one.* with a link to request a new one.
+- **The link only sets a password.** It doesn't sign you in.
+- **Every phone has to sign in again.** After a reset, the Duotail apps on your phones can no longer renew their sign-in. An app that is in use may keep working for up to 30 minutes, then you need to sign in again with the new password.
+- **We tell you about the change.** We email your confirmed primary address to say your password was changed.
+- **An address must be confirmed.** We can't send a link to an address that isn't confirmed, including one that has [bounced](#bounced-email).
+- **Limits:** to protect your account, only a few reset emails can be sent per hour. If you see *Too many requests. Please try again later.*, wait and try again.
+- Both pages have a **Back to sign in** link to the login page.
 
 ### Update Encryption Words
 You can rotate your encryption credentials at any time. This is a powerful security feature that ensures your future communications are protected by fresh keys.
@@ -54,7 +80,7 @@ When you update your encryption words, the following happens:
 ***
 
 #### 🛠️ Technical Transparency
-Curious about the math? For a full technical breakdown of how we use `Argon2id` and `X25519` to turn your three words into a zero-knowledge lock, visit our **[Data Encryption Protocol](/privacy/data-encryption-protocol)** page.
+Curious about the math? For a full technical breakdown of how we use `Argon2id` and post-quantum `X-Wing` (ML-KEM-768 + X25519) to turn your three words into a zero-knowledge lock, visit our **[Data Encryption Protocol](/privacy/data-encryption-protocol)** page.
 
 ### Deleting Your Account
 
@@ -75,14 +101,14 @@ Click **"Delete Account"**. This opens the **Delete Account** page.
 
 On the **Delete Account** page:
 
-1. Read the warnings at the top of the page.
+1. Read the warnings at the top of the page. If you subscribed in the iPhone app, cancel that subscription at [apps.apple.com/account/subscriptions](https://apps.apple.com/account/subscriptions/) first: deleting your account doesn't cancel it.
 2. Enter your **Username** and **Password**.
 3. Tick **I understand this can't be undone**. The **Delete Account** button stays disabled until you do.
 4. Click **Delete Account**.
 
 ![Delete Account Page](/img/tutorials/manage-account/delete-account-page.png)
 
-When the deletion is complete, the page shows **Your account has been deleted.**, you are signed out, and we send a confirmation email to your primary email address.
+When the deletion is complete, the page shows **Your account has been deleted.**, you are signed out, and we send a confirmation email to your primary email address if that address is confirmed. If an App Store subscription is still active, the page also reminds you to cancel it with Apple.
 
 :::tip Deleting without signing in
 You don't have to be signed in to delete your account. The **Delete Account** page is also available directly at `/delete-account` on the account site. It asks for your username and password, so you can use it even if you only remember your credentials.
@@ -92,7 +118,7 @@ You don't have to be signed in to delete your account. The **Delete Account** pa
 * **Permanent:** Deletion is immediate and can't be undone. There is no grace period.
 * **What is removed:** Your channels, routes, contacts and message history are removed, and every Duotail address of your account stops working at once.
 * **Identifiers are released:** Your username and your email prefixes (such as `a_happy.rhino`) can afterwards be registered by someone else.
-* **Paid plans:** If you have a paid subscription, it is cancelled immediately as part of the deletion. Payments already made, including a renewal charged today, are not refunded.
+* **Paid plans:** If you have a paid subscription bought on the web or in the Android app, it is cancelled immediately as part of the deletion. Payments already made, including a renewal charged today, are not refunded. A subscription bought in the iPhone app can only be cancelled by you, with Apple: Apple keeps charging you until you cancel it.
 * **Stored email files:** Encrypted email files you kept in your history are not readable without your encryption words, and are removed automatically 30 days after they were created.
 :::
 
@@ -111,13 +137,25 @@ The button next to your plan depends on your current plan:
 | Button | When it is shown | What it does |
 |---|---|---|
 | **Upgrade** | FREE plan, or a paid plan that has just ended | Opens our secure checkout (Stripe) to subscribe to the Basic plan |
-| **Unsubscribe** | Paid plan that renews automatically | Opens the billing portal, where you can cancel your subscription |
-| **Manage Subscription** | Paid plan that is already cancelled | Opens the billing portal, where you can review or resume your subscription |
+| **Unsubscribe** | Paid plan bought on the website that renews automatically | Opens the billing portal, where you can cancel your subscription |
+| **Manage Subscription** | Paid plan bought on the website that is already cancelled | Opens the billing portal, where you can review or resume your subscription |
+
+**Upgrade** isn't shown while you already have the Basic plan, wherever it came from.
 
 ### Unsubscribe
-Click **Unsubscribe** to open the billing portal and cancel your subscription. Your plan stays active until the end of the period you have already paid for, and the Account page then shows the **Access Ends** date.
+Click **Unsubscribe** to open the billing portal and cancel your subscription. Your plan stays active until the end of the period you have already paid for, and the Account page then shows the **Access Ends** date. When that date is reached, we send you an email to say your subscription has ended.
 
-If your plan was not bought online (for example, it came from a promotion code), there is nothing to cancel in the billing portal. In that case a notice asks you to email `support@duotail.com` with your request.
+A plan that came from a promotion code doesn't renew, so there is nothing to cancel and no button is shown. It ends on its **Access Ends** date.
+
+### Subscriptions Bought in the Mobile Apps
+A subscription bought in the Duotail app for iPhone or Android gives you the same plan as one bought on the website, but it is billed and managed by Apple or Google, not in our billing portal. On the Account page such a plan shows where it was bought, and a link to manage it in the store instead of the **Unsubscribe** button:
+
+| Bought in | Note on the Account page | Link |
+|---|---|---|
+| iPhone app | *Subscribed in the iPhone app with an Apple ID.* | **Manage your subscription in the App Store** |
+| Android app | *Subscribed in the Android app with Google Play.* | **Manage your subscription in Google Play** |
+
+To cancel, use that link (or your phone's subscription settings). Your plan stays active until the end of the period you have already paid for.
 
 ### Upgrade with a Promotion Code
 If you have a promotion code, you can upgrade to the Basic plan without paying:
@@ -168,3 +206,5 @@ Emails blocked in the meantime can't be recovered.
 
 ### Change Primary Email
 You can update your primary email address by clicking the `Make Primary` button located next to any non-primary email address.
+
+Changing your primary email only changes where account notices are sent. Your channels and routes keep forwarding to the email they deliver to now, on every plan. To forward a channel or route to another address, change its [channel email](/tutorials/manage-route#update-default-channel-settings) or route recipient.

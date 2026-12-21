@@ -162,7 +162,7 @@ Good to know:
 ## 3. Send Email (Paid Feature)
 
 :::info
-Starting a new email requires a paid plan. On a free plan you can still reply to any email you received through Duotail.
+Starting a new email requires a paid plan. On a free plan you can still reply to any email you received through Duotail. A new email you write to a `2_` address on a free plan isn't sent; it's listed in your [History](/tutorials/manage-history#email-processing-statuses) as **Blocked**.
 :::
 
 You send email from your own mail app, not from the dashboard. Instead of writing to a person's real address, you write to their Duotail contact address, which starts with `2_`. Duotail then delivers your email to the real address and shows your Duotail address as the sender, so your own email address stays private.

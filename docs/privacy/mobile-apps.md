@@ -91,7 +91,7 @@ Deleting your Duotail account **does not cancel an App Store subscription**. App
 ## 🚪 Signing Out and Deleting Your Account
 
 * **Sign out:** Removes the sign-in token from your phone and signs out the device on our server. The install ID is kept so that signing in again shows up as the same device.
-* **Change password:** Signs out the apps on all your other phones.
+* **Change password:** Changing your password in the app signs you out on that phone immediately. The apps on your other phones stay signed in until their current access token expires, up to 30 minutes, and then you need to sign in again with the new password. If you change your password on the website, all your phones stay signed in until their access token expires in the same way.
 * **Delete account:** You can delete your account from the app, from your **Account Page** on the web, or from the public **Delete Account** page. Your device records are deleted with your account, and the app removes its sign-in token and install ID from your phone. See **Exit Policy & Sovereignty** in our [Privacy & Security Summary](/privacy) for what else is removed.
 * **Uninstall:** Removes the app's data from your phone. On iOS, Keychain items may stay on the phone after uninstalling, but the app deletes them the next time it is installed.
 

@@ -13,7 +13,7 @@ The **History Page** is the centralized hub where all emails processed through y
 All email records from the past 30 days are directly accessible here.
 
 :::important Privacy & Security Note
-**Your data is cryptographically isolated.** Your stored emails are encrypted with a key that only your secret words can rebuild, and we never store those words or the key itself. When you download an email, the key is rebuilt from the words you enter, used only in our system's transient memory for that request, and then discarded. Without your words, your stored messages cannot be opened by anyone, including Duotail administrators. See our [Encryption Protocol](/privacy/data-encryption-protocol) for details.
+**Your data is cryptographically isolated.** Your stored emails are encrypted with a key that only your secret words can rebuild, and we never store those words or the key itself. When you view or download an email, the key is rebuilt from the words you enter and held only in our system's memory: it is kept for at most a few minutes, so that opening several emails stays fast, and is never written to storage. Without your words, your stored messages cannot be opened by anyone, including Duotail administrators. See our [Encryption Protocol](/privacy/data-encryption-protocol) for details.
 :::
 
 ## Filters
@@ -49,7 +49,7 @@ Each record shows one of the following statuses:
 | **Sent (not saved)** | An incoming email reached your inbox, and its route or channel's [delivered email record](/tutorials/manage-route#delivered-email-record) is **Log only**, so no copy was kept. |
 | **Quarantined** | The sender didn't have permission on the route, and the route's [quarantine level](/tutorials/manage-route#quarantine-level) is **Save**, so the email was securely stored for your review instead of delivered (paid plans). |
 | **Saved** | The email was not delivered to your inbox but has been securely stored for your review. Emails quarantined before version 0.8.0, and copies of automatic replies kept for your records, show this status. |
-| **Blocked** | The email was intercepted and deleted based on your configuration rules, such as a route whose quarantine level is **Log**, or because the address it would be delivered to [bounced](/tutorials/manage-account#bounced-email) and isn't confirmed again yet. No copy is kept. |
+| **Blocked** | The email was intercepted and deleted based on your configuration rules, such as a route whose quarantine level is **Log**, or because the address it would be delivered to [bounced](/tutorials/manage-account#bounced-email) and isn't confirmed again yet. A new email you wrote to a `2_` address while your plan can't [send new emails](/tutorials/quick-start#3-send-email-paid-feature) is also listed as **Blocked**. No copy is kept. |
 | **Send Pending** | An email you wrote to a new `2_` address is waiting for you to create the contact. See [Send First, Add the Contact Later](/tutorials/quick-start#option-b-send-first-add-the-contact-later). |
 | **Releasing** | You asked us to send a **Quarantined** or **Saved** email to your inbox and it is on its way. |
 | **Release failed** | A **Quarantined** or **Saved** email could not be sent to your inbox. |
@@ -89,6 +89,8 @@ If the email was secured using your encryption settings, a window will appear pr
 The Challenge: The window title will display the Key Name (e.g., Encryption Words For: bff) so you know exactly which set of words to provide.   
 The Result: Once you enter the correct words and click Download, our system reconstructs the decryption key in memory, unlocks the file, and begins the download immediately.
 ![download-challenge](/img/tutorials/manage-history/download-decryption-form.png)
+
+If the email was locked with a key created before version 0.8.0, it can't be opened, and you see *Failed to load email, your key has been retired.* See [Keys from before version 0.8.0](/tutorials/manage-account#update-encryption-words).
 
 2. **Legacy or Unprotected Records**  
 If an email record was not protected by an encryption key (for example, older legacy records or specific system notifications), the file will begin downloading to your computer immediately after the Download button is clicked, without a password prompt.

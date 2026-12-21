@@ -22,7 +22,7 @@ We do not operate like a traditional, permanent email archive. Our gateway acts 
     2. **Automated:** To ensure your digital footprint remains minimal, any message remaining in the buffer is automatically and permanently purged after 30 days.
 * **Irrecoverable Deletion:** Once a purge is triggered—whether manually or automatically—the data is wiped from our active infrastructure and is completely unrecoverable.
 
-*For a full technical breakdown of our `X25519`, `AES-256`, and `Argon2id` implementation, please visit our [Encryption Documentation](/privacy/data-encryption-protocol).*
+*For a full technical breakdown of our post-quantum `X-Wing` (ML-KEM-768 + X25519), `AES-256`, and `Argon2id` implementation, please visit our [Encryption Documentation](/privacy/data-encryption-protocol).*
 
 ---
 
@@ -31,7 +31,7 @@ We do not operate like a traditional, permanent email archive. Our gateway acts 
 We collect the minimum amount of data required to maintain a secure and trustworthy network:
 
 * **Tiered Verification:** While our Free plan remains anonymous, we require legal name verification for our paid tiers (Basic and Business). This is a critical security measure to prevent identity impersonation and ensure the integrity of the Duotail gateway.
-* **Metadata Stripping:** Every email that passes through our gateway, whether it is a reply you send or a message forwarded to your inbox, keeps only the headers needed to deliver and display it: sender, recipients, subject, format and unsubscribe links. Everything else is removed, including the IP addresses and server trail recorded along the way and the name and version of the mail app used. Copied (Cc) addresses are either replaced with private ones or removed, so no real address is exposed.
+* **Metadata Stripping:** Every email that passes through our gateway, whether it is a reply you send or a message forwarded to your inbox, keeps only the headers needed to deliver and display it: sender, recipients, subject, format and unsubscribe links. A reply also carries what's needed to join the sender's conversation. Everything else is removed, including the IP addresses and server trail recorded along the way and the name and version of the mail app used. Copied (Cc) addresses are either replaced with private ones or removed, so no real address is exposed.
 * **Service-Only Data:** If information is not strictly necessary for routing or securing your email, we do not store it.
 
 *For a full breakdown of the specific data points we collect for each plan, please see our [Personal Data Inventory](/privacy/personal-data-inventory).*

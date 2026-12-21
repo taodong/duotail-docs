@@ -30,6 +30,7 @@ You can modify your default configurations by clicking the `Edit Channel Setting
 - **Channel Name:** The unique identifier for the current channel. This is a read-only field.  
 - **Sender Name:** The default name displayed on all outgoing emails sent through this channel. If this field is left empty (the default state upon initialization), the system will use your name when registered.  
 - **Channel Email:** A dropdown menu that allows you to change the channel's destination to any verified email address associated with your account.
+- **Delivered Email Record:** What Duotail keeps after it delivers an email sent to the channel address. See [Delivered Email Record](/tutorials/manage-channel#delivered-email-record). Unlike the other settings, it isn't a default for routes: each route has its own.
 
 :::warning Security Note
 We actively monitor sender names for compliance. To prevent phishing and fraud, any attempt to misguide recipients by using a deceptive sender name will result in immediate account suspension.
@@ -89,7 +90,7 @@ With **No trace**, Duotail keeps no record of a delivered email. If your inbox r
 The **Permissions** tab lets you set access rules for the route. Each rule is either a `Domain` permission (e.g., `example.com`) or an `Email` permission (a full email address). Rules are shown in **permission groups**, one group per sender name, so you can manage all the domains and addresses of one sender together.
 
 :::info Changes Apply on Save
-Changes you make on the Permissions tab, including adding, toggling, editing, renaming and deleting, take effect only after you click **Save**. If you close the window without saving, they are discarded.
+Changes you make on the Permissions tab, including adding, toggling, editing, renaming, deleting, merging and moving, take effect only after you click **Save**. See [Save or Discard Changes](#save-or-discard-changes).
 :::
 
 #### Add a Permission
@@ -129,11 +130,26 @@ You can also manage **individual permissions** with the buttons on each row:
 
 To understand how our system decides whether an email is permitted when several permissions overlap, see our [Route Guide](/concepts/route) for a detailed explanation of the decision hierarchy.
 
-#### Group or Regroup Permissions
-Because groups are formed by name, you organize permissions by changing their names:
-- **Merge groups:** Rename a group to the exact name of another group (including letter case). All its permissions move into that group.
-- **Move a single permission:** Add the same value and type again using the fields at the bottom of the tab, with the name of the target group. The existing permission is replaced, so it moves into that group. It is also set back to **Enabled**.
-- **Split a group:** Move individual permissions out to a new name as described above.
+#### Rearrange Permissions
+You can reorganize permission groups by drag and drop:
+
+| To | Drag | Drop on |
+|---|---|---|
+| **Merge two groups** | A group (its pill, or the header of an expanded card) | Another group. Every entry joins that group, and the dragged group's name goes away. |
+| **Move one entry** | An entry, by the grip handle at the start of its row (expand the group first) | Another group, expanded or collapsed. If it was the group's only entry, that group's name goes away. |
+| **Split an entry out** | An entry, by its grip handle | The **Drop here to create a new permission** area that appears below the groups while you drag. You can't split out a group's only entry. |
+
+![Rearrange Permissions](/img/tutorials/manage-route/rearrange-permissions.png)
+
+While you drag, the places you can drop on are outlined. Each status (enabled or disabled) is kept, so a merged group can turn amber.
+
+Every change asks you to confirm first, in a panel at the top of the tab, for example *Merge all entries of "news1" into "news2"? "news1" will be removed.* Click **Merge**, **Move** or **Create** to apply it, or **Cancel** to leave things as they were. To split an entry out, you give the new group a name in that panel: up to 20 characters, and not the name of an existing group. It starts as the entry's own value when that fits.
+
+**Without drag and drop.** On a keyboard, with a screen reader or on a touch screen, use the menus instead. They lead to the same confirmation:
+- **Merge into…** in an expanded group's header: choose the target group, then click **Merge**.
+- **Move to…** on each entry: choose a group, or **New permission** to split it out, then click **Move**.
+
+You can still merge two groups by renaming one to the exact name of the other (including letter case).
 
 :::tip Name Your Senders
 Auto-created permissions are named after the [Expected Sender](#route-essentails) if you set one; otherwise they use the sender's root domain. Rename those groups to a friendly name, such as `Safari News`, to keep all of a sender's domains and addresses together.
@@ -142,6 +158,13 @@ Auto-created permissions are named after the [Expected Sender](#route-essentails
 :::tip Empty Permission Subscription
 We recommend leaving permissions undefined when creating a new **Subscription** route. If no explicit permissions are set, the system will automatically permit the first incoming email it receives. This is particularly useful for handling automated confirmation or verification emails generated by third-party services.
 :::
+
+Permissions added from an email's [action shortcuts](/concepts/email-summary#action-shortcuts), such as **Allow Future** or **Stop receiving email from email**, join the group of the permission that let that email through, so your groups stay together.
+
+#### Save or Discard Changes
+- **Unsaved changes:** When you have changed something, the **Permissions** tab shows a dot and the bottom of the window reads *You have unsaved changes.*
+- **Save:** When you edit a route, **Save** stays disabled until you change something. It is also disabled while a field on the **Essential** tab is invalid. The window then says *To save, fix these fields on the Essential tab:* followed by the fields, and **Go to Essential** takes you to the first one.
+- **Cancel:** Closes the window. If you have unsaved changes, closing it in any way (**Cancel**, the close button, `Esc` or a click outside the window) first asks *Discard unsaved changes?* Choose **Keep editing** to go back, or **Discard** to close without saving.
 
 ## Update Routes
 You can update a route's configuration by clicking the `Update` button located in the `Actions` column of the `Route Table`.
