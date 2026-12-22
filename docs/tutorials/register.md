@@ -33,6 +33,8 @@ The **Key Name** and **File Encryption Words** fields have a **?** icon next to 
 
 The three encryption words are hidden as you type. Use the eye button at the end of the row to show or hide them.
 
+Because these are password fields, some browsers don't let you type non-ASCII characters (such as `é` or `密`) into them. If you can't type a word, write it in another app, such as a text editor or your password manager, then copy and paste it into the field.
+
 For a detailed explanation of the `Key Name` and `File Encryption Words` fields, please see the [Understanding Encryption Fields](/tutorials/manage-account#understanding-the-form-fields) section.
 
 ### Registration Success

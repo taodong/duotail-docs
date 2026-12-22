@@ -50,31 +50,41 @@ Good to know:
 - Both pages have a **Back to sign in** link to the login page.
 
 ### Update Encryption Words
-You can rotate your encryption credentials at any time. This is a powerful security feature that ensures your future communications are protected by fresh keys.
+You can rotate your encryption credentials at any time. This security feature ensures that your future emails are protected by fresh keys.
 
 #### How to Update
-Click the "Update Encryption Words" button.
-![Update Encryption Key](/img/tutorials/manage-account/update-encryption-words.png)
-A window will appear with two sections: Key Name and File Encryption Words. Fill in your new details and click Save. If you are unsure what a field is for, hover over or click the **?** icon next to its label for a short explanation.
-![Update Encryption Key](/img/tutorials/manage-account/update-encryption-words-form.png)
+Click the **Update Encryption Words** button.
+
+![Update Encryption Words button](/img/tutorials/manage-account/update-encryption-words.png)
+
+A window opens with two sections: **Key Name** and **File Encryption Words**. Fill in your new details and click **Save**. If you are unsure what a field is for, hover over or click the **?** icon next to its label for a short explanation.
+
+![Update Encryption Words form](/img/tutorials/manage-account/update-encryption-words-form.png)
 
 #### Understanding the Form Fields
 If you are new to zero-knowledge encryption, here is exactly what these fields do:
 
-1. **Key Name**  
-    Think of this as a public label for your secret words.  
-    *What it does:* It helps you remember which set of words you are currently using. If you have multiple keys over time, this label tells you which one to use when downloading a specific email.
-    *Rules:* Maximum 8 characters. Use only letters and numbers (e.g., key2026, youguess). It's case insensitive.
-2. **File Encryption Words**  
-    These are your private master keys.   
-    *What it does:* Our system takes these three words and uses them as the "ingredient" to mathematically build a lock for your emails.   
-    *Our Privacy Promise:* We never store these words. They exist only in your mind or your password manager.   
-    *Rules:* Each word must be 12 characters or fewer. You can use letters, numbers, punctuation and symbols in any language (like !@#$, é or 密). Emoji, spaces and full-width characters are not allowed. These are case-sensitive (e.g., "Apple" is different from "apple").
+1. **Key Name**
+    Think of this as a public label for your secret words.
+
+    * *What it does:* It helps you remember which set of words you are currently using. If you change your words over time, this label tells you which set to use when downloading a specific email.
+    * *Rules:* Maximum 8 characters, letters and numbers only (e.g., `key2026` or `youguess`). It is not case-sensitive.
+2. **File Encryption Words**
+    These are your private master keys.
+
+    * *What it does:* Our system uses these three words as the "ingredient" to mathematically build a lock for your emails.
+    * *Our Privacy Promise:* We never store these words. They exist only in your memory or your password manager.
+    * *Rules:* Each word must be 12 characters or fewer. You can use letters, numbers, punctuation and symbols in any language (such as `!@#$`, `é` or `密`). Emoji, spaces and full-width characters are not allowed. The words are case-sensitive: `Apple` is different from `apple`.
+
+:::tip Entering non-ASCII characters
+The encryption word fields are password fields, and some browsers don't let you type non-ASCII characters (such as `é` or `密`) into a password field. If you can't type a word, write it in another app, such as a text editor or your password manager, then copy and paste it into the field.
+:::
 
 :::important The "Future-Only" Rule
-When you update your encryption words, the following happens:
-    - New Emails: All emails arriving after the update will be locked with your new words.   
-    - Old Emails: Any emails currently in your buffer were locked with your previous words. To download them, you will still need to provide the words associated with the old `Key Name`.
+When you update your encryption words:
+
+- **New emails:** All emails that arrive after the update are locked with your new words.
+- **Old emails:** Emails already stored in your [history](/tutorials/manage-history) were locked with your previous words. To download them, you still need the words associated with the old `Key Name`.
 :::
 
 ***
