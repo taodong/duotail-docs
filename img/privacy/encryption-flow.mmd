@@ -1,0 +1,30 @@
+%%{init: {"sequence": {"width": 180}}}%%
+sequenceDiagram
+    autonumber
+    actor Provider as Email Provider
+    actor Customer
+    participant System as Our System
+    participant DB as Secure Database
+    participant Storage as Storage/File System
+
+    Note over Customer,System: Phase 1: Registration & Key Generation
+    Customer->>System: Provides 3 Words + Key Name
+    System->>System: Generates Random Salt
+    System->>System: Derives Private Key (3 Words + Salt), Computes Public Key
+    System->>System: Discards 3 Words + Private Key
+    System->>DB: Stores Key Name + Public Key + Salt
+
+    Note over Provider,Storage: Phase 2: Message Protection
+    Provider->>System: Sends Email
+    DB-->>System: Retrieves Public Key
+    System->>System: Encrypts with One-Time Key + Public Key
+    System->>Storage: Saves Encrypted .eml File
+    System->>DB: Records Which Key Was Used
+
+    Note over Customer,Storage: Phase 3: Secure Retrieval
+    Customer->>System: Requests Download + 3 Words for the Key Name
+    DB-->>System: Retrieves the Key's Salt
+    Storage-->>System: Loads Encrypted File, Checks Header
+    System->>System: Rebuilds Private Key from 3 Words + Salt (in memory only)
+    System->>System: Performs Decryption (in memory only)
+    System-->>Customer: Sends Original File
