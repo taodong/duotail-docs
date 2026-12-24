@@ -60,7 +60,7 @@ The token only works if your reply quotes the original email with its summary, w
 Every email Duotail delivers to you comes from your masked route or channel address, so your mail app can't show the real sender in the **From** field on its own. To help, the display name of the **From** field shows the original sender, for example:
 
 ```
-Harry Potter harry3432.._at_gmail.com <1_a_happy.rhino_news@duotail.com>
+Jane Austen jane3432.._at_gmail.com <1_a_happy.rhino_news@duotail.com>
 ```
 
 - The sender's address is written with `_at_` instead of `@`. A long name before the `@` is shortened with `..`; the domain is always shown in full. The full address is in the **Sender Email** row of the summary.
