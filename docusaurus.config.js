@@ -84,7 +84,7 @@ const config = {
       },
       footer: {
         style: 'dark',
-        copyright: `Copyright © ${new Date().getFullYear()} duotail.com.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Duotail, Inc.`,
       },
       prism: {
         theme: prismThemes.github,
