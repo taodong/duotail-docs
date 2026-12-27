@@ -4,6 +4,9 @@ Documentation for duotail.com
 ## Commands
 Inside that directory, you can run several commands:
 
+`npm ci`
+Installs the exact dependencies from `package-lock.json` without modifying it. Run this before building. Use `npm install <package>` only when adding or updating a dependency.
+
 `npm start`
 Starts the development server.
 
