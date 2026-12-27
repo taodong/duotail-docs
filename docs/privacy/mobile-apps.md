@@ -7,9 +7,11 @@ sidebar_position: 4
 
 # Mobile App Privacy
 
-This page covers **Duotail Mail for iOS** and **Duotail Mail for Android**. The apps follow the same principle of **Data Minimalism** as the rest of Duotail: they ask for nothing they don't need, keep almost nothing on your phone, and send nothing to anyone but Duotail and, when you subscribe, your app store.
+*Last updated: December 26, 2026*
 
-Everything on our [Privacy & Security Summary](/privacy) applies to the apps too. This page lists what is different about using Duotail from a phone.
+This is the privacy policy for **Duotail Mail for iOS** and **Duotail Mail for Android**, provided by **Duotail, Inc.** It explains what data the apps collect, how we use it, who else handles it, how long we keep it, and how you can delete it.
+
+The apps follow the same principle of **Data Minimalism** as the rest of Duotail: they ask for nothing they don't need and keep almost nothing on your phone. Our [Privacy & Security Summary](/privacy) applies to the apps too.
 
 ---
 
@@ -18,11 +20,61 @@ Everything on our [Privacy & Security Summary](/privacy) applies to the apps too
 * **No tracking or analytics:** The apps contain no analytics, advertising, profiling or crash-reporting SDKs.
 * **No hardware identifiers:** The apps never read your advertising ID, IMEI, serial number or Android ID.
 * **No device permissions:** The apps don't ask for your contacts, photos, camera, microphone, location or notifications. The Android app declares only Internet access; the iOS app requests no permissions.
-* **No email on your phone:** The apps manage your gateway. They don't download or store your emails.
+* **No email saved on your phone:** When you open an email in the app, it is held in memory while you read it and isn't saved to your phone.
 
 ---
 
-## 📱 Device Information Sent at Sign-In
+## 📋 Data We Collect
+
+| Data | What it includes | Why we use it |
+| :--- | :--- | :--- |
+| **Account details** | Your name, username and email addresses, and your password, which we store only as a hash | To create and manage your account, sign you in, and forward email to you |
+| **Gateway settings** | Your Duotail addresses, inboxes, routes and sender permissions, with the names and descriptions you give them | To route and filter your email |
+| **Contacts you add** | Email addresses, names, aliases and notes that you type into Duotail. The apps never read your phone's address book. | To recognize senders and let you email your contacts from your Duotail addresses |
+| **Emails** | Records of the emails that pass through your Duotail addresses (sender, recipients, subject, time and delivery status) and, when an email is archived or quarantined, its content | To deliver your email, and to let you view, release or resend it |
+| **Encryption key details** | Your key name, public key and salt. We use your three encryption words to handle your request and never store them. | To encrypt stored emails and open them when you ask |
+| **Sign-up record** | The IP address, browser or app information, and language setting sent when the account is registered | To investigate abuse and protect the service |
+| **Device information** | See [Device Information Sent at Sign-In](#device-information-sent-at-sign-in) | To keep you signed in and protect your account |
+| **Purchases** | Your subscription status and the store's receipt. See [In-App Purchases](#in-app-purchases). | To turn on and manage your paid plan |
+
+Your phone's IP address is part of every internet connection, so our servers receive it whenever the app connects. We save it to your account only in the sign-up record. We may also write it to our security logs, for example when a sign-in token appears to have been stolen.
+
+Contacts, notes and subscriptions are optional. The rest is needed to provide the service.
+
+---
+
+## 🤝 Who Else Handles Your Data
+
+We don't sell your data or share it for advertising. These companies handle some of it so that the apps can work:
+
+* **Cloudflare** runs the bot check when you sign in or register. See [Bot Protection](#bot-protection).
+* **Apple and Google** process purchases made in the apps. See [In-App Purchases](#in-app-purchases).
+
+Emails you send, forward or release are delivered to the recipients' email providers, as with any email service.
+
+---
+
+## 🔒 How We Protect Your Data
+
+* **In transit:** The apps connect to Duotail over encrypted HTTPS connections.
+* **Stored emails:** Email content is encrypted before we save it, and can't be opened without your three encryption words. Our servers process an email's content to deliver it, and decrypt a stored email in memory when you enter your words to view or send it. See [Data Security & Encryption](/privacy/data-encryption-protocol).
+* **On your phone:** Your sign-in token is kept in the phone's secure storage. See [What Stays on Your Phone](#what-stays-on-your-phone).
+
+---
+
+## 🗓️ How Long We Keep Your Data {#data-retention}
+
+| Data | Kept until |
+| :--- | :--- |
+| **Email records and encrypted email files** | Removed automatically after 30 days. You can delete a stored email sooner: its content is removed at once, and its record stays until the 30 days are up. |
+| **Account details, gateway settings, contacts and encryption key details** | You change or remove them, or delete your account |
+| **Sign-up record, device records and purchase records** | You delete your account |
+
+When you delete your account, any encrypted email files that remain can't be read without your encryption words, and are removed automatically 30 days after they were created. Apple and Google keep their own purchase records.
+
+---
+
+## 📱 Device Information Sent at Sign-In {#device-information-sent-at-sign-in}
 
 When you sign in from an app, it sends a short description of the device. We use it to keep you signed in, to let us sign out a lost or stolen phone, and to detect a sign-in token that has been copied to another device.
 
@@ -42,13 +94,13 @@ Our server also records **when** the device signed in and was last used.
 
 ---
 
-## 🔑 What Stays on Your Phone
+## 🔑 What Stays on Your Phone {#what-stays-on-your-phone}
 
 | Data | Where | Removed |
 | :--- | :--- | :--- |
 | **Sign-in token** | iOS Keychain (this device only) or Android storage encrypted with an Android Keystore key | When you sign out, when the session ends, or when you delete your account |
 | **Install ID** | Same as the sign-in token | When you delete your account or reinstall the app |
-| **Account data** (profile, addresses, inboxes, contacts, history) | Memory only | When you sign out or close the app |
+| **Account data** (profile, addresses, inboxes, contacts, history, and any email you open) | Memory only | When you sign out or close the app |
 | **App settings from the server** (the same for every user, such as our email domain) | App storage | When you uninstall the app |
 
 * **Nothing in backups:** The Android app excludes all of its data from cloud backups and phone-to-phone transfers. The iOS Keychain items can only be used on the phone that created them, so they don't move to a new iPhone.
@@ -68,13 +120,13 @@ If a sign-in token is ever used twice, we treat it as stolen and sign that phone
 
 ---
 
-## 🤖 Bot Protection
+## 🤖 Bot Protection {#bot-protection}
 
 When it is turned on, signing in and registering are protected by **Cloudflare Turnstile**. The app opens the Turnstile check in a web view, and Cloudflare processes signals from that web view to tell people from bots. Cloudflare's handling of that data is described in Cloudflare's own privacy policy.
 
 ---
 
-## 💳 In-App Purchases
+## 💳 In-App Purchases {#in-app-purchases}
 
 You can subscribe to the **Basic** plan from the apps through the **App Store** or **Google Play**.
 
@@ -88,12 +140,19 @@ Deleting your Duotail account **does not cancel an App Store subscription**. App
 
 ---
 
-## 🚪 Signing Out and Deleting Your Account
+## 🚪 Signing Out and Deleting Your Account {#delete-account}
 
 * **Sign out:** Removes the sign-in token from your phone and signs out the device on our server. The install ID is kept so that signing in again shows up as the same device.
 * **Change password:** Changing your password in the app signs you out on that phone immediately. The apps on your other phones stay signed in until their current access token expires, up to 30 minutes, and then you need to sign in again with the new password. If you change your password on the website, all your phones stay signed in until their access token expires in the same way.
-* **Delete account:** You can delete your account from the app, from your **Account Page** on the web, or from the public **Delete Account** page. Your device records are deleted with your account, and the app removes its sign-in token and install ID from your phone. See **Exit Policy & Sovereignty** in our [Privacy & Security Summary](/privacy) for what else is removed.
+* **Delete account:** You can delete your Duotail Mail account from **Me → Delete Account** in the app, from your **Account Page** on the web, or from the public [Delete Account page](https://my.duotail.com/delete-account), which needs only your username and password, not the app. Deletion is immediate and permanent. It removes your account details, gateway settings, contacts, email records, encryption key details, sign-up record, device records and our purchase records, and the app removes its sign-in token and install ID from your phone. See [How Long We Keep Your Data](#data-retention) for what happens to encrypted email files.
+* **Delete some of your data:** In the app, you can delete the stored content of individual emails, and remove contacts, addresses and inboxes, without deleting your account.
 * **Uninstall:** Removes the app's data from your phone. On iOS, Keychain items may stay on the phone after uninstalling, but the app deletes them the next time it is installed.
+
+---
+
+## ✉️ Contact Us
+
+For privacy questions, or help deleting your data, email **Duotail, Inc.** at [support@duotail.com](mailto:support@duotail.com).
 
 ---
 
