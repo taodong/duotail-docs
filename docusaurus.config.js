@@ -32,7 +32,16 @@ const config = {
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    // Turned off by future.v4, but our docs rely on both syntaxes
+    mdx1Compat: {
+      headingIds: true, // ## Title {#id}
+      admonitions: true, // :::note Title
+    },
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
