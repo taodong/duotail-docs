@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkduotail_docs=self.webpackChunkduotail_docs||[]).push([["4823"],{7176(e,u,s){s.r(u),s.d(u,{default:()=>c});var t=s(4848);s(5310),s(898);var a=s(6347);function c(){return(0,t.jsx)(a.rd,{to:"/welcome"})}s(2072)}}]);
