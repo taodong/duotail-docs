@@ -29,7 +29,7 @@ There are two types of channel: alias channel and identity channel.
 
 ### Alias Channel
 
-An **Alias Channel** is provided to all users who wish to utilize our services without verifying their legal identity. We believe everyone deserves an email address that isn't tied to their real-world persona. Consequently, every account includes at least one default alias channel, following the format: `a_<your_username>@duotail.com`.
+An **Alias Channel** is provided to all users who wish to utilize our services without sharing their real identity. We believe everyone deserves an email address that isn't tied to their real-world persona. Consequently, every account includes at least one default alias channel, following the format: `a_<your_username>@duotail.com`.
 
 All our alias channel starts with a prefix "a_". So, via the email address itself, the recipients of these emails should be able to tell if they from an anonymous sender. For example, a person received an email from `a_jane.austen@duotail.com`, he can tell the sender is **A** Jane Austen not **The** Jane Austen.
 
@@ -41,7 +41,7 @@ Because anyone can choose the sender name of an alias channel, an email you writ
 
 ### Identity Channel
 
-An **Identity Channel** is assigned to users whose real-world identities have been successfully verified. Unlike alias channels, an Identity Channel email address has no prefix (e.g., `isacc.swordblessing@duotail.com`). This serves as a "verified badge," signaling to recipients that the sender's identity is authentic and confirmed.
+An **Identity Channel** is for paid users who want to write under their real name. Unlike alias channels, its email address has no prefix (e.g., `isacc.swordblessing@duotail.com`). Owners are required to use their real name. Duotail doesn't routinely verify it, but using a fake name or impersonating someone else may result in the account being deleted without a refund.
 
 On our web page, an identity channel is marked with an id badge icon <img src="/img/concepts/channel/id-badge-solid-full.svg" alt="id badge icon" style={{height: '1em', verticalAlign: 'middle', display: 'inline-block', backgroundColor: 'white', padding: '0.08em', borderRadius: '0.12em'}} />
 
