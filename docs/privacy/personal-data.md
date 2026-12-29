@@ -25,15 +25,19 @@ The Free Plan is designed for high anonymity while maintaining basic gateway fun
 ---
 
 ### Basic Plan (Paid)
-To ensure the integrity of the Duotail network and prevent the misuse of premium outbound features, additional verification is required.
+To protect the integrity of the Duotail network and prevent the misuse of premium outbound features, we also ask for your name.
 
 | Data Point | Purpose | Usage |
 | :--- | :--- | :--- |
 | **Email Address** | **Routing & Authentication** | Used for secure mail delivery, outbound thread initiation, and account management. |
-| **Legal Name** | **Network Integrity** | Used to verify the identity behind the subscription. This prevents identity impersonation and protects the reputation of our outbound mail servers. |
+| **Name** | **Network Integrity** | Used to identify the person behind the subscription and its [identity channel](/concepts/channel#identity-channel). This helps discourage impersonation and protects the reputation of our outbound mail servers. |
+
+:::warning Use your real name
+We don't routinely verify names, but using a fake name or impersonating someone else in an identity channel may result in your account being deleted without a refund.
+:::
 
 :::note Note on Payment Data
-Payments are processed via our secure third-party provider. Duotail does not store your full credit card details on our local infrastructure; we only retain the name associated with the subscription for account verification.
+Payments are processed via our secure third-party provider. Duotail does not store your full credit card details on our local infrastructure; we only retain the name associated with the subscription.
 :::
 
 ---

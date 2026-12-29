@@ -30,7 +30,7 @@ We do not operate like a traditional, permanent email archive. Our gateway acts 
 
 We collect the minimum amount of data required to maintain a secure and trustworthy network:
 
-* **Tiered Verification:** While our Free plan remains anonymous, we require legal name verification for our paid tiers (Basic and Business). This is a critical security measure to prevent identity impersonation and ensure the integrity of the Duotail gateway.
+* **Real Names on the Basic Plan:** Our Free plan remains anonymous. On our paid Basic plan, we ask you to use your real name for your [identity channel](/concepts/channel#identity-channel). We don't routinely verify names, but using a fake name or impersonating someone else may result in your account being deleted without a refund.
 * **Metadata Stripping:** Every email that passes through our gateway, whether it is a reply you send or a message forwarded to your inbox, keeps only the headers needed to deliver and display it: sender, recipients, subject, format and unsubscribe links. A reply also carries what's needed to join the sender's conversation. Everything else is removed, including the IP addresses and server trail recorded along the way and the name and version of the mail app used. Copied (Cc) addresses are either replaced with private ones or removed, so no real address is exposed.
 * **Service-Only Data:** If information is not strictly necessary for routing or securing your email, we do not store it.
 
