@@ -39,6 +39,8 @@ Duotail is a new service, so some email providers may not recognize us yet. Befo
 1. [Register a free account](/tutorials/register)
 2. Follow the [Quick Start](/tutorials/quick-start) guide to create your first address and receive your first email.
 
+Prefer to use your phone? Duotail also has an [Android app](/mobile-apps/android), and an [iPhone app](/mobile-apps/ios) is coming soon.
+
 :::tip You don't have to set everything up in advance
 When you create an address for shopping or newsletters, choose **Permission Enforced**. A new address of this kind lets the **first** sender through automatically and remembers it. Just sign up on the website, and its emails will keep arriving from then on.
 :::

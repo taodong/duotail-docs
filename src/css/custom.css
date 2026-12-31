@@ -28,3 +28,14 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Phone screenshots and QR codes in the mobile app manuals */
+[class*='docs-doc-id-mobile-apps/'] .markdown img {
+  display: inline-block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 1rem 0.5rem 0;
+  vertical-align: top;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+}
