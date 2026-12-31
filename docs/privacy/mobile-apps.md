@@ -160,3 +160,5 @@ For privacy questions, or help deleting your data, email **Duotail, Inc.** at [s
 * [Privacy & Security Summary](/privacy)
 * [Personal Data Inventory](/privacy/personal-data-inventory)
 * [Data Security & Encryption](/privacy/data-encryption-protocol)
+* [Duotail Mail for Android: User Manual](/mobile-apps/android)
+* [Duotail Mail for iPhone: User Manual](/mobile-apps/ios)

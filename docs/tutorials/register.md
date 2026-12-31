@@ -12,7 +12,7 @@ To start using our service, begin by registering for a free account. The usernam
 ![Account Register Form](/img/tutorials/register/register-form.png)
 
 - **Name**: Enter the name you want to use. This will appear as the fallback sender name for all outgoing emails. (Length: 5–60 characters).
-- **User Name**: This is your login ID. It must be between 5–32 characters and may only contain lowercase English letters, digits, and dots. **Note:** A dot cannot be used at the beginning or the end of the username.
+- **User Name**: This is your login ID. It must be between 5–30 characters and may only contain lowercase English letters, digits, and dots. **Note:** A dot cannot be used at the beginning or the end of the username.
 - **Password**: Your password must be between 12–64 characters. It must include at least one lowercase letter, one uppercase letter, one digit, and one special character (any standard English keyboard symbol). It can be at most 72 bytes long: letters outside A–Z, including accented letters, take 2 to 4 bytes each, so a password made mostly of them must be shorter.
 - **Key Name**: Create a short label (e.g., `mykey1`) to help you identify which secret words are protecting your messages.
     * **Constraint**: Maximum 8 characters.

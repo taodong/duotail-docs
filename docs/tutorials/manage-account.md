@@ -23,7 +23,8 @@ Use `Change Password` button to update your account login password. You must pro
 
 After the change:
 
-- The Duotail apps on your phones can no longer renew their sign-in. An app that is in use may keep working for up to 30 minutes, then you need to sign in again with the new password. Your current web session carries on.
+- You are signed out of the website right away and taken to the login page. Sign in again with your new password.
+- The Duotail apps on your phones can no longer renew their sign-in. An app that is in use may keep working for up to 30 minutes, then you need to sign in again with the new password.
 - We send an email to your confirmed primary address to say that your password was changed. If you didn't make the change, use [Forgot password?](#forgot-your-password) straight away and contact `support@duotail.com`.
 
 ![Update Password](/img/tutorials/manage-account/update-password.png)
@@ -162,8 +163,8 @@ A subscription bought in the Duotail app for iPhone or Android gives you the sam
 
 | Bought in | Note on the Account page | Link |
 |---|---|---|
-| iPhone app | *Subscribed in the iPhone app with an Apple ID.* | **Manage your subscription in the App Store** |
-| Android app | *Subscribed in the Android app with Google Play.* | **Manage your subscription in Google Play** |
+| [iPhone app](/mobile-apps/ios/account#subscription) | *Subscribed in the iPhone app with an Apple ID.* | **Manage your subscription in the App Store** |
+| [Android app](/mobile-apps/android/account#subscription) | *Subscribed in the Android app with Google Play.* | **Manage your subscription in Google Play** |
 
 To cancel, use that link (or your phone's subscription settings). Your plan stays active until the end of the period you have already paid for.
 
